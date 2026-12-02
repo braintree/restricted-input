@@ -20,12 +20,20 @@ import isIE9 from "@braintree/browser-detection/is-ie9";
 // https://developer.chrome.com/multidevice/user-agent#webview_user_agent
 const KITKAT_WEBVIEW_REGEX = /Version\/\d\.\d* Chrome\/\d*\.0\.0\.0/;
 
+// Chrome's user-agent reduction (https://www.chromium.org/updates/ua-reduction/)
+// reports every modern Chrome as Chrome/NNN.0.0.0, which also matches the regex above.
+// Reduced user agents always report a newer Android version, so also require
+// Android 4.4 to identify actual KitKat webviews.
+const KITKAT_REGEX = /Android 4\.4/;
+
 function isOldSamsungBrowserOrSamsungWebview(ua: string): boolean {
   return !isChrome(ua) && ua.indexOf("Samsung") > -1;
 }
 
 export function isKitKatWebview(ua: string = UA): boolean {
-  return isAndroid(ua) && KITKAT_WEBVIEW_REGEX.test(ua);
+  return (
+    isAndroid(ua) && KITKAT_REGEX.test(ua) && KITKAT_WEBVIEW_REGEX.test(ua)
+  );
 }
 
 export function isAndroidChrome(ua: string = UA): boolean {
