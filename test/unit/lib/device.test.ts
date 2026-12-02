@@ -20,6 +20,27 @@ const AGENTS: Record<string, string> = {
     "Mozilla/5.0 (Linux; Android 4.4; Nexus 5 Build/_BuildID_) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Mobile Safari/537.36",
   androidWebviewLollipopAndAbove:
     "Mozilla/5.0 (Linux; Android 5.1.1; Nexus 5 Build/LMY48B; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/43.0.2357.65 Mobile Safari/537.36",
+  // Facebook for Android WebView using Chrome's reduced user agent.
+  androidWebviewReducedUserAgent:
+    "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.0.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/586.0.0.52.53;IABMV/1;]",
+  // Facebook for Android WebView using Chrome's reduced user agent (includes the "wv" token).
+  androidWebviewReducedUserAgentWv:
+    "Mozilla/5.0 (Linux; Android 10; K; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/156.0.0.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/585.0.0.53.94;]",
+  // Chrome for Android phone with Chrome's reduced user agent.
+  androidChromeReducedUserAgent:
+    "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/93.0.0.0 Mobile Safari/537.36",
+  // Facebook for Android KitKat WebView on Android 4.4.4.
+  androidWebviewKitKat_4_4_4:
+    "Mozilla/5.0 (Linux; Android 4.4.4; GT-I9300I Build/KTU84P) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/33.0.0.0 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/251.0.0.31.111;]",
+  // Tablet WebView on Android 4.4.2.
+  androidWebviewKitKat_4_4_2:
+    "Mozilla/5.0 (Linux; Android 4.4.2; TB-713 Build/KOT49H) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/30.0.0.0 Safari/537.36",
+  // Chrome app on Android 4.4.4, no Version/4.0, and a full Chrome version.
+  androidPhoneChromeKitKat:
+    "Mozilla/5.0 (Linux; Android 4.4.4; XT1080 Build/SU6-7.2) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/45.0.2454.84 Mobile Safari/537.36",
+  // Tablet variant of the above (no "Mobile").
+  androidTabletChromeKitKat:
+    "Mozilla/5.0 (Linux; Android 4.4.4; SM-T560) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/75.0.3770.101 Safari/537.36",
   chromeOsChrome:
     "Mozilla/5.0 (X11; CrOS x86_64 12105.100.3) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/75.0.3770.144 Safari/537.36",
   ie7: "Mozilla/4.0(compatible; MSIE 7.0b; Windows NT 6.0)",
@@ -90,6 +111,16 @@ describe("device", function () {
     it("returns true for ChromeOS Chrome", function () {
       expect(isAndroidChrome(AGENTS.chromeOsChrome)).toBe(true);
     });
+
+    it("returns true for Chrome on Android 4.4", function () {
+      expect(isAndroidChrome(AGENTS.androidPhoneChromeKitKat)).toBe(true);
+      expect(isAndroidChrome(AGENTS.androidTabletChromeKitKat)).toBe(true);
+    });
+
+    it("returns true for webviews that send a reduced Chrome user agent", function () {
+      expect(isAndroidChrome(AGENTS.androidWebviewReducedUserAgent)).toBe(true);
+      expect(isAndroidChrome(AGENTS.androidChromeReducedUserAgent)).toBe(true);
+    });
   });
 
   describe("isIos", function () {
@@ -144,6 +175,29 @@ describe("device", function () {
 
     it("returns false for Android Chrome", function () {
       expect(isKitKatWebview(AGENTS.androidPhoneChrome)).toBe(false);
+    });
+
+    it("returns true for Android 4.4.x webviews", function () {
+      expect(isKitKatWebview(AGENTS.androidWebviewKitKat_4_4_4)).toBe(true);
+      expect(isKitKatWebview(AGENTS.androidWebviewKitKat_4_4_2)).toBe(true);
+    });
+
+    it("returns false for Chrome on Android 4.4", function () {
+      expect(isKitKatWebview(AGENTS.androidPhoneChromeKitKat)).toBe(false);
+      expect(isKitKatWebview(AGENTS.androidTabletChromeKitKat)).toBe(false);
+    });
+
+    it("returns false for webviews that send a reduced Chrome user agent", function () {
+      expect(isKitKatWebview(AGENTS.androidWebviewReducedUserAgent)).toBe(
+        false,
+      );
+      expect(isKitKatWebview(AGENTS.androidWebviewReducedUserAgentWv)).toBe(
+        false,
+      );
+    });
+
+    it("returns false for Android Chrome with a reduced user agent", function () {
+      expect(isKitKatWebview(AGENTS.androidChromeReducedUserAgent)).toBe(false);
     });
   });
 
