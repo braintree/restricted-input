@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## UNRELEASED
+## 4.3.0 (2026-12-02)
 
 - Fix Android WebViews that send Chrome's reduced user agent being detected as KitKat WebViews
 - Fix bug where iOS Chrome / Google Wallet autofill could drop digits from formatted fields (braintree/braintree-web#775)
