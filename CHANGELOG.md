@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## UNRELEASED
+
+- Fix build output being written to `dist/src/` instead of `dist/`, which caused `require('restricted-input')` and `restricted-input/supports-input-formatting` to fail to resolve in 4.2.0 and 4.3.0
+  - Add `tsconfig.build.json` that compiles only `src/` with `rootDir` set to `./src`
+
 ## 4.3.0 (2026-12-02)
 
 - Fix Android WebViews that send Chrome's reduced user agent being detected as KitKat WebViews
